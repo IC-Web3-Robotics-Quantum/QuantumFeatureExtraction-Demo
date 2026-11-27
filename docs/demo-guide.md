@@ -35,6 +35,15 @@ Recorre las cuatro escenas: inputs, encoding Hamiltoniano, evolución
 counterdiabática y medición. Son explicaciones conceptuales; no hay gates,
 topología ni solver ejecutándose en vivo.
 
+### 3b. Experimento en Kipu Quantum Hub
+
+Al pulsar **Next** en Method aparece la barra del experimento. Muestra las
+etapas reales de la ejecución en Kipu Quantum Hub: carga de datos, encoding,
+mapeo al layout de IBM Kingston, evolución counterdiabatic en el simulador
+IBM Aer (2.000 shots) y medición de los 7 observables. Si preguntan: es la
+reproducción de la ejecución del 20 de agosto de 2026 (ID `87ac9c3a`); no se
+lanza un experimento nuevo en vivo. **See what changed** abre Features.
+
 ### 4. Features
 
 Muestra Matrices, Scatter, Fisher y Dimensions. Recalca que las matrices y

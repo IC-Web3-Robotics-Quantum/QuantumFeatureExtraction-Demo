@@ -129,11 +129,6 @@ export function ResultsScene() {
         </div>
       </section>
 
-      <section className="results-limitations">
-        <span className="results-kicker">Scope</span>
-        <p>Synthetic industrial dataset where the warning sign lives in an interaction between sensors · computed with Kipu on the <code>{protocol.backend}</code> simulator · no claim of quantum advantage.</p>
-      </section>
-
       {selectedEvidence && <EvidenceViewer evidence={selectedEvidence} onClose={() => setSelectedEvidence(null)} />}
     </section>
   );

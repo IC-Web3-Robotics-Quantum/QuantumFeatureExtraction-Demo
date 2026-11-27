@@ -5,6 +5,7 @@ import { MethodScene } from '../MethodScene/MethodScene.jsx';
 import { FeatureSpaceScene } from '../FeatureSpaceScene/FeatureSpaceScene.jsx';
 import { ResultsScene } from '../ResultsScene/ResultsScene.jsx';
 import { InteractiveLabScene } from '../InteractiveLabScene/InteractiveLabScene.jsx';
+import { ExperimentRunScene } from '../ExperimentRunScene/ExperimentRunScene.jsx';
 
 const guidedRoutes = [
   { path: '/challenge', label: 'Challenge' },
@@ -18,10 +19,13 @@ function ShellLayout() {
   const { activeRecordId, resetExperience } = useExperience();
   const currentIndex = guidedRoutes.findIndex(({ path }) => path === location.pathname);
   const previousPath = currentIndex > 0 ? guidedRoutes[currentIndex - 1].path : '/experience';
+  // Method hands off to the experiment run scene, which then opens Features.
   const nextPath =
-    currentIndex >= 0 && currentIndex < guidedRoutes.length - 1
-      ? guidedRoutes[currentIndex + 1].path
-      : '/lab';
+    location.pathname === '/method'
+      ? '/experiment'
+      : currentIndex >= 0 && currentIndex < guidedRoutes.length - 1
+        ? guidedRoutes[currentIndex + 1].path
+        : '/lab';
 
   return (
     <div className="experience-shell">
@@ -130,6 +134,7 @@ export function ExperienceShell({ lab: _lab }) {
         <Route path="experience" element={<ExperienceMenu />} />
         <Route path="challenge" element={<Challenge />} />
         <Route path="method" element={<Method />} />
+        <Route path="experiment" element={<ExperimentRunScene />} />
         <Route path="features" element={<Features />} />
         <Route path="results" element={<Results />} />
         <Route path="lab" element={<InteractiveLabScene />} />
