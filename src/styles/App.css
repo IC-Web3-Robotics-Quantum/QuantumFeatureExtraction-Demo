@@ -2916,6 +2916,11 @@ input[type="range"] {
   margin-bottom: 6px;
 }
 
+/* Sensor cards can sit inside a <button>, which defaults to black text. */
+.sensor-title .sensor-value-monospaced {
+  color: var(--color-text-primary);
+}
+
 /* --- symmetric cards --- */
 .split {
   display: grid;
