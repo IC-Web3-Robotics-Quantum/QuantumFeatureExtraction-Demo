@@ -6,9 +6,11 @@ import { FeatureSpaceScene } from '../FeatureSpaceScene/FeatureSpaceScene.jsx';
 import { ResultsScene } from '../ResultsScene/ResultsScene.jsx';
 import { InteractiveLabScene } from '../InteractiveLabScene/InteractiveLabScene.jsx';
 import { ExperimentRunScene } from '../ExperimentRunScene/ExperimentRunScene.jsx';
+import { LimitScene } from '../LimitScene/LimitScene.jsx';
 
 const guidedRoutes = [
   { path: '/challenge', label: 'Challenge' },
+  { path: '/limit', label: 'The limit' },
   { path: '/method', label: 'Method' },
   { path: '/features', label: 'Features' },
   { path: '/results', label: 'Results' },
@@ -133,6 +135,7 @@ export function ExperienceShell({ lab: _lab }) {
         <Route index element={<Welcome />} />
         <Route path="experience" element={<ExperienceMenu />} />
         <Route path="challenge" element={<Challenge />} />
+        <Route path="limit" element={<LimitScene />} />
         <Route path="method" element={<Method />} />
         <Route path="experiment" element={<ExperimentRunScene />} />
         <Route path="features" element={<Features />} />

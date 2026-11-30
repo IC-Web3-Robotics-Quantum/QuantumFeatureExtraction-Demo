@@ -29,6 +29,18 @@ a un registro guardado exacto (distancia 0). La pantalla distingue:
 
 Aclara que el diagrama es conceptual y no representa un activo de cliente.
 
+### 2b. The limit
+
+Explica dónde está hoy el modelo del cliente: con features crudas el
+ROC-AUC es 0.49; con features acumuladas sube a 0.73, y a partir de ahí
+modelos más complejos (Random Forest, XGBoost) no mejoran. Los dos puntos son
+datos reales del cliente (regresión logística, promedio de 7 máquinas); el
+resto de la curva es ilustrativo. La flecha punteada es lo que proponemos
+probar: añadir la capa DQFM sobre los datos, no cambiar el modelo.
+
+Si preguntan: esa mejora sobre el modelo del cliente aún no está medida con
+sus datos reales; es el objetivo de la siguiente fase de la PoC.
+
 ### 3. Method
 
 Recorre las cuatro escenas: inputs, encoding Hamiltoniano, evolución

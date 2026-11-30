@@ -1,0 +1,163 @@
+.mg-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-sans);
+}
+
+.mg-label,
+.mg-axis-label,
+.mg-step-label,
+.mg-curve-label,
+.mg-legend text {
+  fill: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.mg-value {
+  fill: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.mg-bar-track {
+  fill: rgba(255, 255, 255, 0.08);
+}
+
+/* Encoding */
+.mg-flow {
+  fill: none;
+  stroke: var(--color-brand-bright);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+  opacity: 0.7;
+  animation: mg-dash 1.4s linear infinite;
+}
+
+.mg-coupling {
+  fill: none;
+  stroke: var(--color-interaction);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+  opacity: 0.35;
+  animation: mg-coupling 2.4s ease-in-out infinite;
+}
+
+.mg-field {
+  fill: rgba(25, 163, 252, 0.14);
+  stroke: rgba(25, 163, 252, 0.45);
+  stroke-width: 1;
+  animation: mg-breathe 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mg-qubit {
+  fill: var(--color-bg);
+  stroke: var(--color-brand-bright);
+  stroke-width: 2;
+}
+
+.mg-qubit-label {
+  fill: var(--color-brand-bright);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.mg-field-legend {
+  fill: rgba(25, 163, 252, 0.2);
+  stroke: rgba(25, 163, 252, 0.6);
+}
+
+.mg-coupling-legend {
+  stroke: var(--color-interaction);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+/* Energy diagram */
+.mg-axis {
+  stroke: var(--color-border);
+  stroke-width: 1.5;
+}
+
+.mg-step {
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.mg-excited {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 2;
+}
+
+.mg-ground {
+  fill: none;
+  stroke: var(--color-brand-bright);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px rgba(25, 163, 252, 0.5));
+}
+
+.mg-curve-label.is-ground {
+  fill: var(--color-brand-bright);
+}
+
+.mg-jump {
+  stroke: var(--color-warning);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.mg-jump-head {
+  fill: var(--color-warning);
+}
+
+.mg-state {
+  fill: var(--color-interaction);
+}
+
+.mg-state-glow {
+  fill: rgba(0, 223, 237, 0.25);
+}
+
+.mg-measure {
+  fill: none;
+  stroke: var(--color-success);
+  stroke-width: 2;
+  animation: mg-breathe 2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mg-measure-label {
+  fill: var(--color-success);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+@keyframes mg-dash {
+  to { stroke-dashoffset: -22; }
+}
+
+@keyframes mg-coupling {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.75; }
+}
+
+@keyframes mg-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-flow,
+  .mg-coupling,
+  .mg-field,
+  .mg-measure {
+    animation: none;
+  }
+}

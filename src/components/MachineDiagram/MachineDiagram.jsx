@@ -178,10 +178,6 @@ export function MachineDiagram({ alert = false, label = 0, mode = 'quantum' }) {
         4. Cable Tension
       </text>
 
-      {/* Asset Label */}
-      <text x="65" y="155" fill={C.grey} fontSize="10" fontWeight="600" letterSpacing="0.5">
-        Electric Rope Shovel
-      </text>
 
       {alert && (
         <g pointerEvents="none">

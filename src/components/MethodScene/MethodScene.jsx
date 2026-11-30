@@ -1,27 +1,28 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { RAW, UNITS } from '../../data/constants.js';
+import { EncodingGraphic, EnergyGraphic } from './MethodGraphics.jsx';
 import { useExperience } from '../../context/ExperienceContext.jsx';
 
 const STEPS = [
   {
     id: 'input',
-    label: '01 Input & dependencies',
+    label: '01 Sensor data',
     title: 'Start with one physical record.',
   },
   {
     id: 'encoding',
-    label: '02 Hamiltonian encoding',
+    label: '02 Encoding the problem',
     title: 'Represent inputs and dataset dependencies.',
   },
   {
     id: 'evolution',
-    label: '03 Counterdiabatic evolution',
+    label: '03 Quantum processing',
     title: 'Transform the representation.',
   },
   {
     id: 'measurement',
-    label: '04 Observable measurement',
+    label: '04 Reading the new features',
     title: 'Read seven observables.',
   },
 ];
@@ -57,7 +58,7 @@ function InputStep({ record }) {
   );
 }
 
-function EncodingStep() {
+function EncodingStep({ record }) {
   return (
     <div className="method-step-content">
       <div className="method-copy">
@@ -69,13 +70,7 @@ function EncodingStep() {
         </p>
       </div>
       <div className="method-encoding-diagram" aria-label="Hamiltonian encoding diagram">
-        <div className="method-node-row">
-          {['q0', 'q1', 'q2', 'q3'].map((node) => <span className="method-node" key={node}>{node}</span>)}
-        </div>
-        <div className="method-links" aria-hidden="true">
-          <i /><i /><i />
-        </div>
-        <div className="method-dependency-label">dataset dependency terms</div>
+        <EncodingGraphic sensors={record.sensors} />
       </div>
     </div>
   );
@@ -93,13 +88,7 @@ function EvolutionStep() {
         </p>
       </div>
       <div className="method-evolution" aria-label="Evolution diagram">
-        <div className="method-evolution-track">
-          <span className="method-evolution-state">input</span>
-          <i className="method-evolution-line" />
-          <span className="method-evolution-state is-active">digitized path</span>
-          <i className="method-evolution-line" />
-          <span className="method-evolution-state">readout</span>
-        </div>
+        <EnergyGraphic />
       </div>
     </div>
   );
@@ -217,7 +206,7 @@ export function MethodScene() {
 
       <div className="method-step-panel">
         {step.id === 'input' && <InputStep record={activeRecord} />}
-        {step.id === 'encoding' && <EncodingStep />}
+        {step.id === 'encoding' && <EncodingStep record={activeRecord} />}
         {step.id === 'evolution' && <EvolutionStep />}
         {step.id === 'measurement' && <MeasurementStep observables={observables} />}
       </div>

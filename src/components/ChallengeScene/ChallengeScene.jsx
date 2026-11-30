@@ -6,11 +6,13 @@ import { STAGED_SCENARIOS } from '../../data/stagedScenarios.js';
 import { useExperience } from '../../context/ExperienceContext.jsx';
 
 const SENSOR_KEYS = ['hoistLoad', 'crowdVib', 'driveTemp', 'cableTension'];
+// Each marker sits just left of its sensor label in MachineDiagram (viewBox
+// 540×258), so it never covers the label text.
 const SENSOR_MARKERS = [
-  { left: '72%', top: '8%' },
-  { left: '50%', top: '31%' },
-  { left: '29%', top: '51%' },
-  { left: '77%', top: '63%' },
+  { left: '54.8%', top: '8.1%' },
+  { left: '34.5%', top: '61.2%' },
+  { left: '4.9%', top: '80.6%' },
+  { left: '63.2%', top: '80.6%' },
 ];
 
 function formatReading(value, unit) {

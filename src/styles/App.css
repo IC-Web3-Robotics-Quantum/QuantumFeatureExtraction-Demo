@@ -786,9 +786,11 @@ body {
 
 .method-measurement-layout {
   display: grid;
-  grid-template-columns: minmax(170px, 0.6fr) minmax(280px, 1fr) minmax(180px, 0.7fr);
-  gap: var(--space-md);
-  align-items: start;
+  /* Symmetric: qubit map and selected observable share the same width and are
+     centred against the observable list in the middle. */
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: center;
 }
 
 .method-qubit-map {
@@ -853,7 +855,9 @@ body {
   display: grid;
   gap: var(--space-sm);
   padding: var(--space-md);
+  border: 1px solid var(--color-border);
   border-left: 2px solid var(--color-brand-bright);
+  border-radius: var(--radius-sm);
 }
 
 .method-observable-detail strong {

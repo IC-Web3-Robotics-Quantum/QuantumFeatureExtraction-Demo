@@ -10,7 +10,7 @@ import { useExperience } from '../../context/ExperienceContext.jsx';
 const TABS = [
   { id: 'matrices', label: 'Matrices' },
   { id: 'scatter', label: 'Scatter' },
-  { id: 'fisher', label: 'Fisher' },
+  { id: 'fisher', label: 'Separability' },
   { id: 'dimensions', label: 'Dimensions' },
 ];
 

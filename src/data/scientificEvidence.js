@@ -4,13 +4,6 @@
  */
 export const SCIENTIFIC_EVIDENCE = Object.freeze([
   {
-    id: 'pr-curves',
-    title: 'Precision-recall curves',
-    label: '15 paired folds',
-    source: '/cloud_artifacts/pr_curves-20260821T132724Z-675881.png',
-    description: 'Original precomputed PR curves from the benchmark run.',
-  },
-  {
     id: 'classical-matrix',
     title: 'Classical matrix',
     label: 'Raw sensor correlations',
@@ -23,5 +16,12 @@ export const SCIENTIFIC_EVIDENCE = Object.freeze([
     label: 'Observable correlations',
     source: '/cloud_artifacts/matrix_quantum-20260821T132724Z-675881.png',
     description: 'Original correlation matrix for the seven saved observables.',
+  },
+  {
+    id: 'pr-curves',
+    title: 'Precision-recall curves',
+    label: '15 paired folds',
+    source: '/cloud_artifacts/pr_curves-20260821T132724Z-675881.png',
+    description: 'Original precomputed PR curves from the benchmark run.',
   },
 ]);
