@@ -76,17 +76,44 @@ como un solver que corre durante la demo.
 Los scripts `kipu-submit`, `kipu-sync`, `kipu-datapool` y similares son
 herramientas offline/build-time y no se ejecutan desde la UI.
 
-## ESP32 opcional
+## ESP32 opcional (placa de control)
 
-La pestaña WebSocket del Lab acepta payloads con `hoistLoad`, `crowdVib`,
-`driveTemp`, `cableTension` y opcionalmente `mode`. Los rangos se validan en
-el navegador; un payload inválido o una desconexión se muestran como error sin
-bloquear los sliders simulados.
+La placa es un periférico de entrada y salida: envía lo que toca el visitante
+y muestra lo que la demo le indica. No guarda datos ni ejecuta modelos, así que
+cambiar el dataset o el modelo no obliga a reprogramarla. La conexión se abre
+desde el Lab y se mantiene en todas las pantallas; mientras está conectada, el
+menú superior muestra `BOARD`.
 
-Para probar un mock local:
+**Placa → demo** (JSON, cualquier combinación en un mismo mensaje):
+
+| Mensaje | Qué hace |
+|---|---|
+| `{"knobs": [k0, k1, k2, k3]}` | Perillas normalizadas 0–1, en orden Hoist load, Crowd vib., Drive temp., Cable tension. La demo las convierte a unidades con `src/data/calibration.js`. **Recomendado.** |
+| `{"hoistLoad": …, "crowdVib": …, "driveTemp": …, "cableTension": …}` | Formato anterior, en unidades físicas; sigue aceptándose. |
+| `{"mode": "classical"}` / `{"mode": "quantum"}` | Posición del switch. |
+| `{"action": "run"}` | Botón **Run experiment**: abre la pantalla del experimento, que reproduce la corrida guardada en Kipu Quantum Hub. Si ya está abierta, la reinicia. |
+
+**Demo → placa** (se envía al conectar y cada vez que cambia):
+
+```json
+{ "classicalAlert": false, "quantumAlert": true, "activeMode": "quantum", "alert": true }
+```
+
+`alert` es la alerta del modo activo: la luz de la placa se pone roja si es
+`true` y verde si es `false`. Se actualiza aunque el registro o el modo se
+cambien desde la pantalla.
+
+La pantalla y la placa funcionan a la vez: gana el último control que se mueve.
+Las perillas solo cuentan si cambian más de un 1 % (filtra el ruido del ADC) y
+el switch físico solo toma el control cuando se mueve.
+
+Los payloads inválidos o una desconexión se muestran como error en el Lab sin
+bloquear los sliders simulados. Para probar sin hardware:
 
 ```bash
 npm run mock-board
 ```
 
-No se envían muestras a Kipu desde el navegador.
+Luego, en el Lab, conectar a `ws://localhost:8787`. En la terminal del
+simulador: `r` pulsa Run experiment, `c` / `q` mueven el switch y `p` pausa las
+perillas. No se envían muestras a Kipu desde el navegador.

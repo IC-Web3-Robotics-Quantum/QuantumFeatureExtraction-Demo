@@ -65,6 +65,25 @@ body {
   gap: var(--space-lg);
 }
 
+/* Shown while the ESP32 control board is connected. */
+.shell-board-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-success);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+}
+
+.shell-board-status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
 .shell-nav a,
 .shell-nav button {
   min-height: var(--touch-target-min);

@@ -8,7 +8,7 @@ import { STAGED_SCENARIOS } from '../../data/stagedScenarios.js';
 import { getAllRecords, getOperatingPoints } from '../../domain/recordRepository.js';
 import { RAW, QNAMES_SHORT, UNITS } from '../../data/constants.js';
 import { useExperience } from '../../context/ExperienceContext.jsx';
-import { useLiveBoard } from '../../hooks/useLiveBoard.js';
+import { useLiveBoardContext } from '../../context/LiveBoardContext.jsx';
 
 const SENSOR_KEYS = SLIDER_FIELDS.map(({ key }) => key);
 const RECORDS = getAllRecords();
@@ -57,7 +57,8 @@ function ScoreCard({ label, score, threshold, alert }) {
 
 export function InteractiveLabScene() {
   const exp = useExperience();
-  const liveBoard = useLiveBoard(exp.setRequestedReading);
+  // Shared board connection: it stays open when you leave the Lab.
+  const liveBoard = useLiveBoardContext();
   const [wsUrl, setWsUrl] = useState(liveBoard.url);
   const { activeRecord, activeRecordId, match, requestedPhysical, observables } = exp;
   const effectiveReading = activeRecord.rawSensors;
@@ -124,7 +125,7 @@ export function InteractiveLabScene() {
           <div className="lab-mode-row">
             <ModeSwitch
               mode={activeMode}
-              isAuto={Boolean(liveBoard.reading?.mode)}
+              isAuto={liveBoard.status === 'connected' && liveBoard.modeSource === 'board'}
               onSelect={liveBoard.setMode}
               classicalAlert={exp.classicalAlert}
               quantumAlert={exp.quantumAlert}

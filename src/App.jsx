@@ -8,6 +8,7 @@ import { decisionStatus } from './utils/decisionStatus.js';
 import { useThresholdPopover } from './hooks/useThresholdPopover.js';
 import { useLiveBoard } from './hooks/useLiveBoard.js';
 import { ExperienceProvider, useExperience } from './context/ExperienceContext.jsx';
+import { LiveBoardProvider } from './context/LiveBoardContext.jsx';
 
 import { Header } from './components/Header/Header.jsx';
 import { SourceDataSection } from './components/SourceDataSection/SourceDataSection.jsx';
@@ -264,7 +265,9 @@ export default function App() {
   return (
     <ExperienceProvider>
       <BrowserRouter>
-        <ExperienceShell lab={<AppContent />} />
+        <LiveBoardProvider>
+          <ExperienceShell lab={<AppContent />} />
+        </LiveBoardProvider>
       </BrowserRouter>
     </ExperienceProvider>
   );

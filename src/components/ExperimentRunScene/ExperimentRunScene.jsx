@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { EXPERIMENT_RUN, EXPERIMENT_STAGES } from '../../data/experimentRun.js';
 import './ExperimentRunScene.css';
@@ -28,6 +28,8 @@ function ease(t) {
 export function ExperimentRunScene() {
   const [progress, setProgress] = useState(() => (prefersReducedMotion() ? 1 : 0));
   const [runKey, setRunKey] = useState(0);
+  // A new location key (e.g. the board's Run button pressed again) restarts the replay.
+  const location = useLocation();
 
   // Arriving from the bottom of Method: start the scene at the top.
   useEffect(() => {
@@ -49,7 +51,7 @@ export function ExperimentRunScene() {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [runKey]);
+  }, [runKey, location.key]);
 
   const done = progress >= 1;
   const activeIndex = useMemo(() => {

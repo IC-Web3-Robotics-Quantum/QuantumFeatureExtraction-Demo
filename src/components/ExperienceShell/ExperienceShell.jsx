@@ -1,5 +1,6 @@
 import { Link, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { useExperience } from '../../context/ExperienceContext.jsx';
+import { useLiveBoardContext } from '../../context/LiveBoardContext.jsx';
 import { ChallengeScene } from '../ChallengeScene/ChallengeScene.jsx';
 import { MethodScene } from '../MethodScene/MethodScene.jsx';
 import { FeatureSpaceScene } from '../FeatureSpaceScene/FeatureSpaceScene.jsx';
@@ -19,6 +20,7 @@ const guidedRoutes = [
 function ShellLayout() {
   const location = useLocation();
   const { activeRecordId, resetExperience } = useExperience();
+  const { status: boardStatus } = useLiveBoardContext();
   const currentIndex = guidedRoutes.findIndex(({ path }) => path === location.pathname);
   const previousPath = currentIndex > 0 ? guidedRoutes[currentIndex - 1].path : '/experience';
   // Method hands off to the experiment run scene, which then opens Features.
@@ -38,6 +40,9 @@ function ShellLayout() {
         <nav className="shell-nav" aria-label="Experience navigation">
           <Link to="/experience">Menu</Link>
           <Link to="/lab">Lab</Link>
+          {boardStatus === 'connected' && (
+            <span className="shell-board-status" title="ESP32 control board connected">Board</span>
+          )}
           <button type="button" onClick={resetExperience}>Reset</button>
         </nav>
       </header>
