@@ -92,6 +92,7 @@ menú superior muestra `BOARD`.
 | `{"hoistLoad": …, "crowdVib": …, "driveTemp": …, "cableTension": …}` | Formato anterior, en unidades físicas; sigue aceptándose. |
 | `{"mode": "classical"}` / `{"mode": "quantum"}` | Posición del switch. |
 | `{"action": "run"}` | Botón **Run experiment**: abre la pantalla del experimento, que reproduce la corrida guardada en Kipu Quantum Hub. Si ya está abierta, la reinicia. |
+| `{"action": "next"}` / `{"action": "back"}` | Botones traseros, solo para quien presenta: avanzan o retroceden en el mismo orden que Back/Next de la pantalla (`src/data/guidedFlow.js`). |
 
 **Demo → placa** (se envía al conectar y cada vez que cambia):
 
@@ -101,7 +102,9 @@ menú superior muestra `BOARD`.
 
 `alert` es la alerta del modo activo: la luz de la placa se pone roja si es
 `true` y verde si es `false`. Se actualiza aunque el registro o el modo se
-cambien desde la pantalla.
+cambien desde la pantalla. El zumbador de la placa también se cuelga de este
+dato: suena solo cuando `alert` pasa de `false` a `true`, y el botón de mute
+trasero lo silencia sin apagar la luz (todo en el firmware).
 
 La pantalla y la placa funcionan a la vez: gana el último control que se mueve.
 Las perillas solo cuentan si cambian más de un 1 % (filtra el ruido del ADC) y
@@ -115,5 +118,5 @@ npm run mock-board
 ```
 
 Luego, en el Lab, conectar a `ws://localhost:8787`. En la terminal del
-simulador: `r` pulsa Run experiment, `c` / `q` mueven el switch y `p` pausa las
-perillas. No se envían muestras a Kipu desde el navegador.
+simulador: `r` pulsa Run experiment, `n` / `b` son Next / Back, `c` / `q` mueven
+el switch y `p` pausa las perillas. No se envían muestras a Kipu desde el navegador.

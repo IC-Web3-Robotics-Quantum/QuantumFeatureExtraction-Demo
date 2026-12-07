@@ -6,12 +6,15 @@
  * - Board readings feed the shared experience state (setRequestedReading).
  * - `{ action: 'run' }` opens the experiment scene, which replays the saved
  *   Kipu Quantum Hub run; it never starts a new quantum execution.
+ * - `{ action: 'next' }` / `{ action: 'back' }` (rear buttons, for the presenter)
+ *   follow the same order as the on-screen stepper.
  * - The alert state is pushed to the board whenever it changes, so the light
  *   follows the active record and mode however they were changed.
  */
 
-import { createContext, useCallback, useContext, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { createContext, useCallback, useContext, useEffect, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { nextPath, previousPath } from '../data/guidedFlow.js';
 import { useLiveBoard } from '../hooks/useLiveBoard.js';
 import { useExperience } from './ExperienceContext.jsx';
 
@@ -20,12 +23,20 @@ const LiveBoardContext = createContext(null);
 export function LiveBoardProvider({ children }) {
   const exp = useExperience();
   const navigate = useNavigate();
+  const location = useLocation();
+  // Read the current screen at press time without rebuilding the handler.
+  const pathnameRef = useRef(location.pathname);
+  pathnameRef.current = location.pathname;
 
   const handleAction = useCallback(
     (action) => {
       if (action === 'run') {
         // A fresh location key restarts the replay even if it is already open.
         navigate('/experiment', { state: { trigger: 'board' } });
+      } else if (action === 'next') {
+        navigate(nextPath(pathnameRef.current));
+      } else if (action === 'back') {
+        navigate(previousPath(pathnameRef.current));
       }
     },
     [navigate]

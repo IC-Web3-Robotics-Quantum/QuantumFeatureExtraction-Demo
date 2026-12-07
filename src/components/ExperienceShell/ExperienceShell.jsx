@@ -8,28 +8,18 @@ import { ResultsScene } from '../ResultsScene/ResultsScene.jsx';
 import { InteractiveLabScene } from '../InteractiveLabScene/InteractiveLabScene.jsx';
 import { ExperimentRunScene } from '../ExperimentRunScene/ExperimentRunScene.jsx';
 import { LimitScene } from '../LimitScene/LimitScene.jsx';
+import { GUIDED_ROUTES, guidedIndex, nextPath as nextPathFor, previousPath as previousPathFor } from '../../data/guidedFlow.js';
 
-const guidedRoutes = [
-  { path: '/challenge', label: 'Challenge' },
-  { path: '/limit', label: 'The limit' },
-  { path: '/method', label: 'Method' },
-  { path: '/features', label: 'Features' },
-  { path: '/results', label: 'Results' },
-];
+const guidedRoutes = GUIDED_ROUTES;
 
 function ShellLayout() {
   const location = useLocation();
   const { activeRecordId, resetExperience } = useExperience();
   const { status: boardStatus } = useLiveBoardContext();
-  const currentIndex = guidedRoutes.findIndex(({ path }) => path === location.pathname);
-  const previousPath = currentIndex > 0 ? guidedRoutes[currentIndex - 1].path : '/experience';
-  // Method hands off to the experiment run scene, which then opens Features.
-  const nextPath =
-    location.pathname === '/method'
-      ? '/experiment'
-      : currentIndex >= 0 && currentIndex < guidedRoutes.length - 1
-        ? guidedRoutes[currentIndex + 1].path
-        : '/lab';
+  const currentIndex = guidedIndex(location.pathname);
+  // Same order as the board's rear Back/Next buttons (src/data/guidedFlow.js).
+  const previousPath = previousPathFor(location.pathname);
+  const nextPath = nextPathFor(location.pathname);
 
   return (
     <div className="experience-shell">

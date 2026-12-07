@@ -6,6 +6,8 @@
 // Every few seconds it sends the next curated scenario as knob values (0..1).
 // Keys while it runs:
 //   r   press the "Run experiment" button      ({ action: 'run' })
+//   n   rear Next button                        ({ action: 'next' })
+//   b   rear Back button                        ({ action: 'back' })
 //   c   flip the switch to classical            ({ mode: 'classical' })
 //   q   flip the switch to quantum              ({ mode: 'quantum' })
 //   p   pause or resume the automatic knob sequence
@@ -72,6 +74,8 @@ if (process.stdin.isTTY) process.stdin.setRawMode(true);
 process.stdin.on('keypress', (_, key = {}) => {
   if (key.name === 'x' || (key.ctrl && key.name === 'c')) process.exit(0);
   if (key.name === 'r') broadcast({ action: 'run' }, 'RUN EXPERIMENT button');
+  if (key.name === 'n') broadcast({ action: 'next' }, 'rear NEXT button');
+  if (key.name === 'b') broadcast({ action: 'back' }, 'rear BACK button');
   if (key.name === 'c') broadcast({ mode: 'classical' }, 'switch -> classical');
   if (key.name === 'q') broadcast({ mode: 'quantum' }, 'switch -> quantum');
   if (key.name === 'p') {
@@ -81,4 +85,4 @@ process.stdin.on('keypress', (_, key = {}) => {
 });
 
 console.log(`Mock control board listening at ws://localhost:${PORT}`);
-console.log('Keys: r = Run experiment · c / q = switch · p = pause knobs · x = quit');
+console.log('Keys: r = Run · n / b = Next / Back · c / q = switch · p = pause knobs · x = quit');
